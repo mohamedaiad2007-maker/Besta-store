@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Besta Store | شحن عملات تيك توك بأرخص سعر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-card: #121215;
+      --bg-elevated: #1c1c21;
+      --border: #27272a;
+      --text-main: #fafafa;
+      --text-muted: #a1a1aa;
+      --accent: #fe2c55; /* لون تيك توك */
+      --accent-secondary: #25f4ee;
+      --gold: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    /* الهيدر */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .badge-live {
+      background: rgba(37, 244, 238, 0.15);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(37, 244, 238, 0.3);
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+
+    /* البانر الرئيسي */
+    .hero {
+      text-align: center;
+      padding: 45px 20px 30px;
+      background: radial-gradient(circle at top, rgba(254, 44, 85, 0.15), transparent 65%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 20px;
+      font-size: 0.95rem;
+    }
+
+    .features-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .feature-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 25px 16px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      background: var(--accent);
+      color: #fff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* شبكة الباقات */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .pkg-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .pkg-card:hover {
+      border-color: #52525b;
+      transform: translateY(-2px);
+    }
+
+    .pkg-card.active {
+      border-color: var(--accent);
+      background: rgba(254, 44, 85, 0.08);
+      box-shadow: 0 0 20px rgba(254, 44, 85, 0.15);
+    }
+
+    .pkg-tag {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .coin-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .coin-amount {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .coin-price {
+      margin-top: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-secondary);
+    }
+
+    /* فورم البيانات والدفع */
+    .checkout-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    /* تفاصيل التحويل */
+    .payment-info-box {
+      background: var(--bg-elevated);
+      border: 1px dashed #3f3f46;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pay-number {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-secondary);
+      direction: ltr;
+    }
+
+    .copy-btn {
+      background: #27272a;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .copy-btn:hover {
+      background: #3f3f46;
+    }
+
+    /* ملخص الطلب وزر الإرسال */
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">BESTA <span>STORE</span></div>
+    <div class="badge-live">⚡ تنفيذ فوري خلال دقائق</div>
+  </header>
+
+  <section class="hero">
+    <h1>اشحن عملات تيك توك بأرخص سعر في مصر</h1>
+    <p>شحن رسمي 100% عن طريق الموقع الرسمي بدون عمولات التطبيق الإضافية. اختر باقتك وادفع بسهولة.</p>
+    <div class="features-strip">
+      <div class="feature-pill">🔒 أمان تام 100%</div>
+      <div class="feature-pill">💸 دفع InstaPay & محافظ</div>
+      <div class="feature-pill">⚡ دعم مباشر تليجرام</div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- الخطوة 1: اختيار الباقة -->
+    <div class="section-title">
+      <span class="step-num">1</span> اختر باقة العملات
+    </div>
+
+    <div class="packages-grid" id="packagesGrid">
+      <div class="pkg-card active" data-coins="70 عملة" data-price="45">
+        <div class="coin-icon">🪙</div>
+        <div class="coin-amount">70 عملة</div>
+        <div class="coin-price">45 ج.م</div>
+      </div>
+
+      <div class="pkg-card" data-coins="350 عملة" data-price="215">
+        <div class="pkg-tag">الأكثر طلباً</div>
+        <div class="coin-icon">🪙</div>
+        <div class="coin-amount">350 عملة</div>
+        <div class="coin-price">215 ج.م</div>
+      </div>
+
+      <div class="pkg-card" data-coins="700 عملة" data-price="420">
+        <div class="coin-icon">🪙</div>
+        <div class="coin-amount">700 عملة</div>
+        <div class="coin-price">420 ج.م</div>
+      </div>
+
+      <div class="pkg-card" data-coins="1,400 عملة" data-price="830">
+        <div class="coin-icon">💰</div>
+        <div class="coin-amount">1,400 عملة</div>
+        <div class="coin-price">830 ج.م</div>
+      </div>
+
+      <div class="pkg-card" data-coins="3,500 عملة" data-price="2,050">
+        <div class="pkg-tag">توفير ممتاز</div>
+        <div class="coin-icon">💰</div>
+        <div class="coin-amount">3,500 عملة</div>
+        <div class="coin-price">2,050 ج.م</div>
+      </div>
+
+      <div class="pkg-card" data-coins="7,000 عملة" data-price="4,050">
+        <div class="coin-icon">👑</div>
+        <div class="coin-amount">7,000 عملة</div>
+        <div class="coin-price">4,050 ج.م</div>
+      </div>
+    </div>
+
+    <!-- الخطوة 2: بيانات الحساب والدفع -->
+    <div class="section-title">
+      <span class="step-num">2</span> بيانات الحساب وتأكيد الدفع
+    </div>
+
+    <div class="checkout-box">
+      <div class="form-group">
+        <label>يوزر أو إيميل أو رقم حساب تيك توك</label>
+        <input type="text" id="accountUser" placeholder="مثال: @username أو البريد الإلكتروني" required />
+      </div>
+
+      <div class="form-group">
+        <label>باسورد الحساب (أو اكتب: كود تحقق)</label>
+        <span class="hint">لو مسجل بجوجل أو رقم هاتف وتفضل الدخول بكود، اكتب "كود تحقق" وهنتواصل معاك فوراً.</span>
+        <input type="text" id="accountPass" placeholder="كلمة المرور أو كود تحقق" required />
+      </div>
+
+      <div class="form-group">
+        <label>طريقة الدفع المناسبة ليك</label>
+        <select id="paymentMethod" onchange="updatePaymentDetails()">
+          <option value="instapay">InstaPay (إنستاباي - تحويل فوري)</option>
+          <option value="wallet">محفظة إلكترونية (فودافون / اتصالات / أورانج كاش)</option>
+        </select>
+      </div>
+
+      <div class="payment-info-box">
+        <div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);" id="payLabel">حول المبلغ على عنوان InstaPay التالي:</div>
+          <div class="pay-number" id="payTarget">yourname@instapay</div>
+        </div>
+        <button type="button" class="copy-btn" onclick="copyTarget()">نسخ العنوان</button>
+      </div>
+
+      <div class="form-group">
+        <label>رقم الهاتف / الحساب اللي حولت منه</label>
+        <input type="text" id="senderInfo" placeholder="اكتب الرقم أو يوزر إنستاباي اللي تم التحويل منه" required />
+      </div>
+
+      <div class="summary-bar">
+        <span>الإجمالي المطلوب:</span>
+        <span style="color: var(--accent-secondary);" id="totalDisplay">45 ج.م (70 عملة)</span>
+      </div>
+
+      <button type="button" class="submit-btn" onclick="sendOrder()">
+        إرسال الطلب وتأكيد التحويل عبر تليجرام 🚀
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة © Besta Store | للتواصل والدعم: @BESTAGAMING4
+  </footer>
+
+  <script>
+    // بيانات التحويل الخاصة بيك (عدلها ببياناتك الحقيقية)
+    const PAYMENT_DATA = {
+      instapay: {
+        label: "حول المبلغ على عنوان InstaPay التالي:",
+        target: "yourname@instapay" // حط عنوان إنستاباي بتاعك هنا
+      },
+      wallet: {
+        label: "حول المبلغ على رقم المحفظة التالي:",
+        target: "01000000000" // حط رقم فودافون كاش / المحفظة هنا
+      }
+    };
+
+    const TELEGRAM_USERNAME = "BESTAGAMING4"; // يوزر التليجرام بتاعك
+
+    let selectedCoins = "70 عملة";
+    let selectedPrice = "45";
+
+    // اختيار الباقة
+    const cards = document.querySelectorAll('.pkg-card');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        selectedCoins = card.getAttribute('data-coins');
+        selectedPrice = card.getAttribute('data-price');
+        document.getElementById('totalDisplay').innerText = `${selectedPrice} ج.م (${selectedCoins})`;
+      });
+    });
+
+    // تغيير بيانات الدفع
+    function updatePaymentDetails() {
+      const method = document.getElementById('paymentMethod').value;
+      document.getElementById('payLabel').innerText = PAYMENT_DATA[method].label;
+      document.getElementById('payTarget').innerText = PAYMENT_DATA[method].target;
+    }
+
+    // نسخ الرقم أو العنوان
+    function copyTarget() {
+      const text = document.getElementById('payTarget').innerText;
+      navigator.clipboard.writeText(text);
+      const btn = document.querySelector('.copy-btn');
+      btn.innerText = "تم النسخ ✓";
+      setTimeout(() => btn.innerText = "نسخ", 2000);
+    }
+
+    // إرسال الطلب على تليجرام
+    function sendOrder() {
+      const user = document.getElementById('accountUser').value.trim();
+      const pass = document.getElementById('accountPass').value.trim();
+      const method = document.getElementById('paymentMethod').options[document.getElementById('paymentMethod').selectedIndex].text;
+      const sender = document.getElementById('senderInfo').value.trim();
+
+      if (!user || !pass || !sender) {
+        alert("من فضلك املا كل البيانات المطلوبة الأول.");
+        return;
+      }
+
+      const message = `🔥 طلب شحن تيك توك جديد - Besta Store 🔥\n\n` +
+                      `📦 الباقة: ${selectedCoins}\n` +
+                      `💵 السعر: ${selectedPrice} ج.م\n` +
+                      `👤 حساب التيك توك: ${user}\n` +
+                      `🔑 الباسورد / الكود: ${pass}\n` +
+                      `💳 طريقة الدفع: ${method}\n` +
+                      `📲 محول من: ${sender}\n\n` +
+                      `📸 (سأقوم بإرسال سكرين شوت التحويل الآن)`;
+
+      const encodedMsg = encodeURIComponent(message);
+      window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encodedMsg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
